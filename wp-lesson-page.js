@@ -101,6 +101,32 @@
       });
     });
 
+    // Read on: Minimise on the left; Read on closes this fold, opens the next and brings its heading to the top
+    var collapseBtns = Array.prototype.slice.call(document.querySelectorAll('.acc-collapse-btn'));
+    collapseBtns.forEach(function (btn, i) {
+      var footer = btn.parentNode;
+      footer.style.justifyContent = 'space-between';
+      var next = collapseBtns[i + 1];
+      if (!next) return;
+      var nextId = next.getAttribute('data-target');
+      var readOn = document.createElement('button');
+      readOn.type = 'button';
+      readOn.className = 'acc-readon-btn';
+      readOn.innerHTML = 'Read on &#9660;';
+      readOn.addEventListener('click', function () {
+        closeAcc(btn.getAttribute('data-target'));
+        openAcc(nextId);
+        if (scriptureMode) setScriptureMode(false);
+        var nextBtn = document.querySelector('[aria-controls="' + nextId + '"]');
+        if (nextBtn) {
+          setTimeout(function () {
+            nextBtn.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+          }, 50);
+        }
+      });
+      footer.appendChild(readOn);
+    });
+
     var bottomCollapse = document.getElementById('btn-bottom-collapse');
     if (bottomCollapse) {
       bottomCollapse.addEventListener('click', function () {
